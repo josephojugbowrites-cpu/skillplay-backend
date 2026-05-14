@@ -10,6 +10,11 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// ===== HEALTH CHECK ROUTE =====
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Server is running' })
+});
+
 // ===== DATABASE CONNECTION =====
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
